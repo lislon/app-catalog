@@ -1,5 +1,12 @@
 # @igstack/app-catalog-frontend-core
 
+## 6.17.2
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @igstack/app-catalog-shared-core@6.17.2
+
 ## 6.17.1
 
 ### Patch Changes

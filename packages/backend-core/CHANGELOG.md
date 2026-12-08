@@ -1,5 +1,15 @@
 # @igstack/app-catalog-backend-core
 
+## 6.17.2
+
+### Patch Changes
+
+- [#347](https://github.com/lislon/app-catalog/pull/347) [`afb91bd`](https://github.com/lislon/app-catalog/commit/afb91bd4f6d4e729527bd9822b8265cf7ae9c762) Thanks [@lislon](https://github.com/lislon)! - A person-based access route keeps its type and every route keeps its short name when the catalog is read back, so the Access tab names the route and its approvers.
+
+- Updated dependencies []:
+  - @igstack/app-catalog-shared-core@6.17.2
+  - @igstack/app-catalog-table-sync@6.17.2
+
 ## 6.17.1
 
 ### Patch Changes

@@ -1,5 +1,14 @@
 # @igstack/app-catalog-test-kit
 
+## 6.17.2
+
+### Patch Changes
+
+- Updated dependencies [[`afb91bd`](https://github.com/lislon/app-catalog/commit/afb91bd4f6d4e729527bd9822b8265cf7ae9c762)]:
+  - @igstack/app-catalog-backend-core@6.17.2
+  - @igstack/app-catalog-frontend-core@6.17.2
+  - @igstack/app-catalog-shared-core@6.17.2
+
 ## 6.17.1
 
 ### Patch Changes

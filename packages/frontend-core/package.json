@@ -1,6 +1,6 @@
 {
   "name": "@igstack/app-catalog-frontend-core",
-  "version": "6.17.1",
+  "version": "6.17.2",
   "description": "Frontend core library for App Catalog",
   "homepage": "https://github.com/lislon/app-catalog",
   "repository": {
@@ -171,5 +171,5 @@
     "vite": "catalog:",
     "vite-plugin-svgr": "catalog:"
   },
-  "gitHead": "bdbbcd067361759fba031679d6445019508916db"
+  "gitHead": "afb91bd4f6d4e729527bd9822b8265cf7ae9c762"
 }
