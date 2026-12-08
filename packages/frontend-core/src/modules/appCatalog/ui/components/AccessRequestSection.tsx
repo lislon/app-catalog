@@ -283,7 +283,13 @@ export function AccessRequestSection({
   // Without this fallback the whole section rendered nothing for them: the
   // person was told a request is needed and then shown no way to make one.
   const accessRequest = useMemo((): AppAccessRequest | undefined => {
-    if (app.accessRequest) return app.accessRequest
+    if (app.accessRequest) {
+      // Approvers named on the entry rather than on its request still decide
+      // it: without this they reached the MCP payload but never this tab.
+      if (app.accessRequest.approverSlugs?.length || !app.approverSlugs?.length)
+        return app.accessRequest
+      return { ...app.accessRequest, approverSlugs: app.approverSlugs }
+    }
     const approverSlugs = [
       ...new Set([
         ...(app.approverSlugs ?? []),
