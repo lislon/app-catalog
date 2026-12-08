@@ -8,7 +8,10 @@ import type {
   GroupingTagDefinition,
   Resource,
 } from '../../types/common/appCatalogTypes'
-import type { ServiceConfig } from '../../types/common/approvalMethodTypes'
+import type {
+  PersonTeamConfig,
+  ServiceConfig,
+} from '../../types/common/approvalMethodTypes'
 import type { Group, Person } from '../../types/common/personGroupTypes'
 import { omit } from 'radashi'
 import { computeFreshness } from './freshness'
@@ -114,6 +117,7 @@ async function getAllApprovalMethodsFromPrisma(): Promise<AppApprovalMethod[]> {
     const baseFields = {
       slug: row.slug,
       displayName: row.displayName,
+      ...(row.shortName ? { shortName: row.shortName } : {}),
     }
 
     // Provide default empty config if null, as AppApprovalMethod discriminated union requires config
@@ -145,11 +149,12 @@ async function getAllApprovalMethodsFromPrisma(): Promise<AppApprovalMethod[]> {
           config: config,
         }
       case 'personTeam':
-        // Legacy: map personTeam to custom
+        // The people named on the entry are the route; the UI names it and
+        // lists them, where `custom` would render no route row at all.
         return {
           ...baseFields,
-          type: 'custom' as const,
-          config: config,
+          type: 'personTeam' as const,
+          config: config as PersonTeamConfig,
         }
     }
   })
