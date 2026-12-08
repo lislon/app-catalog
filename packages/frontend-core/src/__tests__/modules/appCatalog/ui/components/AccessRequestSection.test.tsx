@@ -330,6 +330,42 @@ describe('AccessRequestSection — entries with no access information', () => {
     expect(screen.queryByText(/no owner is listed/)).toBeNull()
   })
 
+  // Most entries name their approvers on the entry itself, beside a request
+  // that names none; the Approvers block has to show them all the same.
+  it('shows the entry-level approvers when the request names none', () => {
+    const ctx = {
+      resources: [],
+      isLoadingApps: false,
+      tagsDefinitions: [],
+      approvalMethods: [],
+      persons: [],
+      groups: [],
+    } satisfies AppCatalogContextIface
+
+    render(
+      <AppCatalogContext value={ctx}>
+        <AccessRequestSection
+          app={{
+            id: 'swagger',
+            slug: 'swagger',
+            displayName: 'Swagger',
+            approverSlugs: ['owner@example.com'],
+            accessRequest: {
+              approvalMethodSlug: 'service',
+              requestPrompt: 'Can I get access to Swagger',
+            },
+          }}
+          approvalMethods={[]}
+        />
+      </AppCatalogContext>,
+    )
+
+    expect(
+      screen.getByRole('heading', { name: 'Approvers' }),
+    ).toBeInTheDocument()
+    expect(screen.getByText(/owner@example\.com/)).toBeInTheDocument()
+  })
+
   // An owner rendered by the detail page below this section also counts as a
   // reachable contact, even though this component does not draw it itself.
   it('keeps pointing at the owner when only ownerPersonSlug is set', () => {
