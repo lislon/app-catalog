@@ -74,6 +74,7 @@ export function createAppCatalogAITools(
             notes: app.notes,
             accessRequest: app.accessRequest,
             deprecated: app.deprecated,
+            upcoming: app.upcoming,
             createdAt: app.createdAt,
             updatedAt: app.updatedAt,
           },
@@ -117,5 +118,6 @@ Return the updated card as a structured JSON object matching the card format:
 - accessRequest: Object with approvalMethodSlug, comments, requestPrompt, postApprovalInstructions, roles, approverSlugs, urls
 - notes: Additional notes
 - deprecated: Optional deprecation info with type, replacementSlug, comment
+- upcoming: Optional {comment} while the app is announced but not live yet
 
 Do NOT save the card to the database. Only output the updated structure.`

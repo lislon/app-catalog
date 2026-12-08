@@ -224,6 +224,15 @@ export interface Resource {
     /** Deprecation message */
     comment: string
   }
+  /**
+   * Set while the app is announced but not usable yet — its host does not
+   * answer, or it is still being built. The card shows it as upcoming and does
+   * not offer `appUrl` as a link. Remove it once the app is live.
+   */
+  upcoming?: {
+    /** What is known: why it is not live and, if a source says, when it will be. */
+    comment: string
+  }
   /** Agent-facing prompt guiding how to maintain this app's data */
   aiPrompt?: string
   /** AI-owned scratchpad: strategies, gotchas, scripts, retros accumulated per app */

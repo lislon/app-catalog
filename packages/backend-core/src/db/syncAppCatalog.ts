@@ -323,6 +323,7 @@ export async function syncAppCatalog(
         iconName: resource.iconName ?? null,
         screenshotIds: resource.screenshotIds ?? [],
         deprecated: resource.deprecated ?? null,
+        upcoming: resource.upcoming ?? null,
         aiPrompt: resource.aiPrompt ?? null,
         // aiMemory intentionally excluded from bulk sync — it is AI-owned and
         // preserved across restarts. Static-config values are seeded below (if DB is null).

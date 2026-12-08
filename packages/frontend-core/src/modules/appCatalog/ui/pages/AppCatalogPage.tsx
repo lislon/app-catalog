@@ -142,7 +142,8 @@ export function AppCatalogPage({
   }
 
   const handleLaunch = (app: Resource) => {
-    if (app.appUrl) window.open(app.appUrl, '_blank', 'noopener,noreferrer')
+    if (app.appUrl && !app.upcoming)
+      window.open(app.appUrl, '_blank', 'noopener,noreferrer')
   }
 
   // The app whose detail card is open over the catalog backdrop.

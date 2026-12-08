@@ -150,6 +150,7 @@ model DbResource {
   screenshotIds              String[]          @default([]) // Ordered array of DbAsset IDs
   /// [AppDeprecation] - Deprecation info with optional replacement slug
   deprecated                 Json?
+  upcoming                   Json? // { comment } while the app is announced but not live; the card offers no link
   aiPrompt                   String?
   aiMemory                   String?
   urlIssues                  String[]          @default([])

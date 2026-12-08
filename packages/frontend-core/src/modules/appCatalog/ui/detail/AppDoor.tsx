@@ -44,7 +44,9 @@ export function AppDoor({
     title.length > LONG_TITLE && 'app-door__title--long',
   )
 
-  if (!app.appUrl) {
+  // An upcoming app has an address that does not answer yet: same plain text,
+  // so the card never offers a dead link.
+  if (!app.appUrl || app.upcoming) {
     return (
       <div className="inline-flex items-center gap-[0.9375rem]">
         <ResourceIcon app={app} size={ICON} />
@@ -54,7 +56,7 @@ export function AppDoor({
               address on file, as opposed to the card having failed to show one.
               The way in, if there is one, is the access tab. */}
           <span className="mt-1 block text-[0.8125rem] italic text-muted-foreground opacity-75">
-            No URL for this app.
+            {app.upcoming ? 'Not live yet.' : 'No URL for this app.'}
           </span>
         </div>
       </div>

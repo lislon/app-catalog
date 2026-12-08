@@ -607,6 +607,7 @@ export function AppDetails({
     <>
       <div className="flex flex-wrap items-center gap-x-7 gap-y-2">
         <AppDoor app={app} onOpen={() => recordClick(app.slug)} />
+        {app.upcoming && <Badge variant="secondary">Upcoming</Badge>}
         {app.deprecated && (
           <Badge
             variant={
@@ -682,6 +683,15 @@ export function AppDetails({
             Or go straight to a record:
           </p>
           <QuickJumpBar app={app} />
+        </div>
+      )}
+
+      {app.upcoming && (
+        <div className="mt-4 rounded-lg border border-border bg-muted/50 p-4">
+          <h3 className="section-label mb-1.5">Not live yet</h3>
+          <MarkdownText className="prose prose-sm max-w-none text-sm text-muted-foreground [&_p]:m-0">
+            {app.upcoming.comment}
+          </MarkdownText>
         </div>
       )}
 
