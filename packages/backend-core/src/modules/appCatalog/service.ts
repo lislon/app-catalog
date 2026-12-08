@@ -177,6 +177,10 @@ export function rowToResource(row: ResourceRowWithSourceLinks): Resource {
     row.deprecated == null
       ? undefined
       : (row.deprecated as unknown as Resource['deprecated'])
+  const upcoming =
+    row.upcoming == null
+      ? undefined
+      : (row.upcoming as unknown as Resource['upcoming'])
   const aiPrompt = row.aiPrompt == null ? undefined : row.aiPrompt
   const aiMemory = row.aiMemory == null ? undefined : row.aiMemory
   const urlIssues = (row.urlIssues as unknown as string[] | null)?.length
@@ -220,6 +224,7 @@ export function rowToResource(row: ResourceRowWithSourceLinks): Resource {
     screenshotIds,
     sources,
     deprecated,
+    upcoming,
     aiPrompt,
     aiMemory,
     urlIssues,

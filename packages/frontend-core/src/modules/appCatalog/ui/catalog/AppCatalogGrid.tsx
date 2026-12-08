@@ -83,7 +83,8 @@ function LaunchButton({
   onLaunch: (app: Resource) => void
   className?: string
 }) {
-  if (!app.appUrl) return null
+  // An upcoming app's address does not answer yet; offering it is a dead link.
+  if (!app.appUrl || app.upcoming) return null
   // Show the destination URL on hover (user ask) — the native title tooltip
   // reveals where the ↗ jumps to, e.g. "Open → console.aws.amazon.com".
   const prettyUrl = displayUrl(app.appUrl)
@@ -106,6 +107,14 @@ function LaunchButton({
     >
       <ArrowUpRight className="size-3.5" />
     </a>
+  )
+}
+
+function UpcomingPill() {
+  return (
+    <span className="shrink-0 text-[11px] font-bold text-muted-foreground bg-muted rounded-full px-2.5 py-0.5">
+      Upcoming
+    </span>
   )
 }
 
@@ -167,6 +176,7 @@ function ResourceRow({
           </span>
         )}
       </span>
+      {app.upcoming && <UpcomingPill />}
       {showNew && (
         <span className="text-[11px] font-bold text-[#65a443] bg-[#65a443]/12 rounded-full px-2.5 py-0.5">
           New
@@ -235,8 +245,11 @@ function AppCard({
           {/* shrink-0: while max-height animates, the un-clamped description
               overflows the panel for a few frames. Without it flexbox squeezes
               this line to 0 and back, which reads as the title flickering. */}
-          <span className="block shrink-0 text-[14.5px] font-bold leading-tight line-clamp-1 group-hover:line-clamp-2 group-focus-visible:line-clamp-2">
-            {app.displayName}
+          <span className="flex shrink-0 items-start gap-2">
+            <span className="block text-[14.5px] font-bold leading-tight line-clamp-1 group-hover:line-clamp-2 group-focus-visible:line-clamp-2">
+              {app.displayName}
+            </span>
+            {app.upcoming && <UpcomingPill />}
           </span>
           {app.description && (
             <span
