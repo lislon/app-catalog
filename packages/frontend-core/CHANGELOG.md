@@ -1,5 +1,14 @@
 # @igstack/app-catalog-frontend-core
 
+## 6.17.1
+
+### Patch Changes
+
+- [#346](https://github.com/lislon/app-catalog/pull/346) [`bdbbcd0`](https://github.com/lislon/app-catalog/commit/bdbbcd067361759fba031679d6445019508916db) Thanks [@lislon](https://github.com/lislon)! - Access tab shows the approvers named on an entry when its access request names none.
+
+- Updated dependencies []:
+  - @igstack/app-catalog-shared-core@6.17.1
+
 ## 6.17.0
 
 ### Minor Changes

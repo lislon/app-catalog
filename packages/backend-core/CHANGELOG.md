@@ -1,5 +1,13 @@
 # @igstack/app-catalog-backend-core
 
+## 6.17.1
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @igstack/app-catalog-shared-core@6.17.1
+  - @igstack/app-catalog-table-sync@6.17.1
+
 ## 6.17.0
 
 ### Minor Changes

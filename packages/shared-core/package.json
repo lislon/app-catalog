@@ -1,6 +1,6 @@
 {
   "name": "@igstack/app-catalog-shared-core",
-  "version": "6.17.0",
+  "version": "6.17.1",
   "description": "Shared core utilities for App Catalog",
   "homepage": "https://github.com/lislon/app-catalog",
   "repository": {
@@ -53,5 +53,5 @@
   "engines": {
     "node": ">=16"
   },
-  "gitHead": "14eb952fe063fb2acc8dc4411766a04d0b82ef98"
+  "gitHead": "bdbbcd067361759fba031679d6445019508916db"
 }

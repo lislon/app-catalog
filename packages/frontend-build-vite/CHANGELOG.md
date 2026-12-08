@@ -1,5 +1,7 @@
 # @igstack/app-catalog-frontend-build-vite
 
+## 6.17.1
+
 ## 6.17.0
 
 ## 6.16.0
