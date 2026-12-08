@@ -74,3 +74,31 @@ describe('service desk portals', () => {
     ])
   })
 })
+
+describe('approval methods as the catalog reads them', () => {
+  afterEach(() => vi.restoreAllMocks())
+
+  // A person route used to be rewritten to `custom`, which the Access tab
+  // renders as no route at all, and every method lost its `shortName`.
+  it('keeps a personTeam route and its shortName', async () => {
+    given([
+      {
+        slug: 'ask-approver',
+        type: 'personTeam',
+        displayName: 'Ask the approver',
+        shortName: 'approver',
+        config: {},
+      },
+    ])
+
+    expect(await getApprovalMethodsFromPrisma()).toEqual([
+      {
+        slug: 'ask-approver',
+        displayName: 'Ask the approver',
+        shortName: 'approver',
+        type: 'personTeam',
+        config: {},
+      },
+    ])
+  })
+})
