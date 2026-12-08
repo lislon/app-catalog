@@ -1,5 +1,18 @@
 # @igstack/app-catalog-backend-core
 
+## 6.17.0
+
+### Minor Changes
+
+- [#345](https://github.com/lislon/app-catalog/pull/345) [`14eb952`](https://github.com/lislon/app-catalog/commit/14eb952fe063fb2acc8dc4411766a04d0b82ef98) Thanks [@lislon](https://github.com/lislon)! - A resource can be marked `upcoming: { comment }` while it is announced but not live yet. Its card shows an "Upcoming" pill and offers no link to `appUrl`: the launch button is hidden, and the detail card shows the name as plain text with a "Not live yet" notice carrying the comment. Remove the field once the app answers.
+  - Schema: a new nullable `upcoming` Json column on `DbResource`; `prisma db push` is additive.
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @igstack/app-catalog-shared-core@6.17.0
+  - @igstack/app-catalog-table-sync@6.17.0
+
 ## 6.16.0
 
 ### Minor Changes
